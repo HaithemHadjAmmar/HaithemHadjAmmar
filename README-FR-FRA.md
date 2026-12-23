@@ -1,8 +1,8 @@
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero-still.svg"><img src="assets/profile/hero.svg" width="100%" alt="Haithem Hadj Ammar, développeur full-stack web et mobile. Une pile 3D qui tourne montre les couches données, API, web et mobile."></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero-still.svg"><img src="assets/profile/hero.svg" width="100%" alt="Haithem Hadj Ammar, développeur full-stack et DevSecOps. Une pile 3D qui tourne montre les couches déploiement, données, API, web et mobile, parcourues par un anneau de sécurité."></picture>
 
 [English](README.md) · **Français** · [العربية](README-AR-SA.md)
 
-Je suis développeur full-stack chez [Sloth-Lab](https://fo.sloth-lab.com), à Akouda, en Tunisie. Depuis décembre 2023, je mène des produits web et mobiles de la base de données jusqu'à Google Play et l'App Store, seul ou en petite équipe.
+Je suis développeur full-stack avec une approche DevSecOps chez [Sloth-Lab](https://fo.sloth-lab.com), à Akouda, en Tunisie. Depuis décembre 2023, je développe des produits web et mobiles, je les contrôle dans le pipeline, puis je les déploie sur serveur, Google Play et l'App Store.
 
 [LinkedIn](https://www.linkedin.com/in/haithem-hadj-ammar-70931125a) · [E-mail](mailto:haithem.beenammar43@gmail.com) · [Instagram](https://www.instagram.com/haithem_dev/)
 
@@ -40,13 +40,36 @@ Chaque couche de la pile ci-dessus s'ouvre sur le travail correspondant.
 </details>
 
 <details>
-<summary><b>Données et livraison : MySQL, GitHub Actions, OVH Cloud</b></summary>
+<summary><b>Données : MySQL, SQLite, Power BI</b></summary>
 
-- MySQL derrière les produits Laravel, SQLite sur les appareils, Power BI pour l'analyse
-- Pipelines GitHub Actions pour les builds et les déploiements
-- Publications via Google Play Console et App Store Connect
+- MySQL derrière les produits Laravel
+- SQLite sur les appareils
+- Power BI pour l'analyse
 
 </details>
+
+<details>
+<summary><b>Déploiement : GitHub Actions, GitLab CI, OVH Cloud</b></summary>
+
+- **Petzo Planet** : hébergé sur OVH Cloud, avec un pipeline GitHub Actions pour le build et le déploiement
+- **JCI World Congress 2025** et **SmartCO** : applications publiées via Google Play Console et App Store Connect
+- Chaque modification passe par une merge request GitLab
+
+</details>
+
+<details>
+<summary><b>Sécurité : contrôles, accès, secrets</b></summary>
+
+- Contrôles automatiques du code et revue sur les merge requests, avec correction avant fusion
+- API REST protégées par jeton d'authentification
+- **BudgetPro** : clés API gardées côté serveur, requêtes IA limitées, liens de téléchargement signés et temporaires
+- Jetons conservés dans un stockage sécurisé sur mobile
+
+</details>
+
+## Du commit à la production
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/pipeline-still.svg"><img src="assets/profile/pipeline.svg" width="100%" alt="Commit, Review, Scan, Build, Deploy"></picture>
 
 ## Projets livrés
 
@@ -72,13 +95,13 @@ Clique sur une carte pour visiter le site.
 
 ## Compétences
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/skills-still.svg"><img src="assets/profile/skills.svg" width="100%" alt="Laravel, React, Next.js, Vue.js, NestJS, Flutter, React Native, NativePHP, Tailwind, TypeScript, JavaScript, PHP, Dart, Python, MySQL, SQLite, Power BI, Shopify, OVH Cloud, Git, GitHub Actions, Postman, Figma, Scrum"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/skills-still.svg"><img src="assets/profile/skills.svg" width="100%" alt="Laravel, React, Next.js, Vue.js, NestJS, Flutter, React Native, NativePHP, Tailwind, TypeScript, JavaScript, PHP, Dart, Python, MySQL, SQLite, Power BI, Shopify, OVH Cloud, Git, GitHub Actions, GitLab CI, Ubuntu, Play Console, App Store Connect, Postman, Figma, Scrum"></picture>
 
 ## Une année de commits
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/skyline-still.svg"><img src="assets/profile/skyline.svg" width="100%" alt="GitHub contributions of the last year as a 3D skyline"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/skyline-still.svg"><img src="assets/profile/skyline.svg" width="100%" alt="My commits of the last year as a 3D skyline"></picture>
 
-Redessiné chaque jour à partir des données GitHub par [un script de ce dépôt](scripts/skyline.mjs).
+Mes commits sur GitHub et GitLab, comptés par [un script de ce dépôt](scripts/skyline.mjs).
 
 ## Certifications
 

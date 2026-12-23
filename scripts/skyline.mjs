@@ -1,6 +1,10 @@
-// Draws the last year of GitHub contributions as a 3D skyline (animated SVG, no dependencies).
-// Run by .github/workflows/skyline.yml. Local preview: node scripts/skyline.mjs --empty
-import { readFileSync, writeFileSync } from 'node:fs';
+// Draws a year of my commits as a 3D skyline (animated SVG, no dependencies).
+// Counts commits in every git repository under a folder, wherever it is hosted.
+// Only daily totals reach the image: no code, messages or project names.
+// Usage: node scripts/skyline.mjs ~/Projects [author, default: haithem]
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const OUT = new URL('../assets/profile/', import.meta.url);
 const glyphs = JSON.parse(readFileSync(new URL('./glyphs.json', import.meta.url)));
@@ -18,24 +22,45 @@ function text(s, x, y, size, fill, w = 'body', end = false) {
   }).join('');
 }
 
-async function calendar() {
-  const user = process.env.GITHUB_REPOSITORY_OWNER, token = process.env.GITHUB_TOKEN;
-  if (!user || !token) throw new Error('GITHUB_REPOSITORY_OWNER and GITHUB_TOKEN are required');
-  const res = await fetch('https://api.github.com/graphql', {
-    method: 'POST', headers: { Authorization: `bearer ${token}`, 'User-Agent': user },
-    body: JSON.stringify({ query: 'query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount weekday}}}}}}', variables: { u: user } }),
-  });
-  const json = await res.json();
-  const cal = json.data?.user?.contributionsCollection?.contributionCalendar;
-  if (!cal) throw new Error('GitHub API: ' + JSON.stringify(json.errors ?? json));
-  return { total: cal.totalContributions, weeks: cal.weeks.map((w) => w.contributionDays.map((d) => [d.weekday, d.contributionCount])) };
+function repos(dir, depth = 3) {
+  if (existsSync(join(dir, '.git'))) return [dir];
+  if (!depth) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !e.name.startsWith('.') && !['node_modules', 'vendor', 'build'].includes(e.name))
+    .flatMap((e) => { try { return repos(join(dir, e.name), depth - 1); } catch { return []; } });
+}
+
+const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function calendar() {
+  const root = process.argv[2], author = process.argv[3] ?? 'haithem';
+  if (!root) throw new Error('Usage: node scripts/skyline.mjs <projects folder> [author]');
+  const seen = new Set(), perDay = {}, found = repos(root);
+  for (const r of found) {
+    let log = '';
+    try { log = execFileSync('git', ['-C', r, 'log', '--all', '--no-merges', '-i', `--author=${author}`, '--date=short', '--format=%H %ad'], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { continue; }
+    for (const line of log.split('\n')) {
+      const [hash, day] = line.split(' ');
+      if (!day || seen.has(hash)) continue;
+      seen.add(hash); perDay[day] = (perDay[day] ?? 0) + 1;
+    }
+  }
+  const today = new Date(), d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 364);
+  d.setDate(d.getDate() - d.getDay());
+  const weeks = []; let total = 0;
+  for (; d <= today; d.setDate(d.getDate() + 1)) {
+    if (d.getDay() === 0) weeks.push([]);
+    const n = perDay[key(d)] ?? 0; total += n; weeks.at(-1).push([d.getDay(), n]);
+  }
+  if (!total) throw new Error(`No commits by "${author}" in ${found.length} repositories; the image was not changed.`);
+  console.log(`${found.length} repositories read`);
+  return { total, weeks };
 }
 
 const empty = process.argv.includes('--empty');
 const mock = process.argv.includes('--mock'); // layout test only, never committed
 const data = empty || mock
   ? { total: 0, weeks: Array.from({ length: 53 }, () => Array.from({ length: 7 }, (_, d) => [d, mock ? Math.max(0, Math.round(Math.random() ** 3 * 18 - 1)) : 0])) }
-  : await calendar();
+  : calendar();
 const days = data.weeks.flat().map((d) => d[1]);
 if (mock) data.total = days.reduce((a, b) => a + b, 0);
 let run = 0, best = 0;
@@ -61,11 +86,11 @@ data.weeks.forEach((week, w) => week.forEach(([d, n]) => {
 
 const num = (n) => n.toLocaleString('en-US');
 const label = empty
-  ? text('Skyline is being built', 40, H - 58, 34, C.white, 'bold') + text('The first workflow run draws it from live data.', 40, H - 28, 21, C.pale)
-  : text(num(data.total), 40, H - 62, 58, C.white, 'bold') + text('contributions in the last year', 40, H - 30, 21, C.pale)
+  ? text('Skyline is being built', 40, H - 58, 34, C.white, 'bold') + text('Run scripts/skyline.mjs to draw it.', 40, H - 28, 21, C.pale)
+  : text(num(data.total), 40, H - 62, 58, C.white, 'bold') + text('commits in the last year', 40, H - 30, 21, C.pale)
     + text(num(best) + (best === 1 ? ' day' : ' days'), W - 40, 62, 34, C.white, 'bold', true) + text('longest streak', W - 40, 90, 21, C.pale, 'body', true);
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>${empty ? 'Contribution skyline' : `${num(data.total)} contributions in the last year, longest streak ${best} days`}</title><rect width="${W}" height="${H}" rx="20" fill="${C.sky}"/>${city}${label}</svg>`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>${empty ? 'Commit skyline' : `${num(data.total)} commits in the last year, longest streak ${best} days`}</title><rect width="${W}" height="${H}" rx="20" fill="${C.sky}"/>${city}${label}</svg>`;
 const dir = mock ? new URL('../../gen/', import.meta.url) : OUT;
 writeFileSync(new URL('skyline.svg', dir), svg);
 writeFileSync(new URL('skyline-still.svg', dir), svg.replace(/<animate\b[^>]*\/>/g, ''));
-console.log(`skyline: ${data.total} contributions, ${Math.round(svg.length / 1024)} KB`);
+console.log(`skyline: ${data.total} commits, ${Math.round(svg.length / 1024)} KB`);

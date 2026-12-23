@@ -1,4 +1,4 @@
-"""Redraws hero, skills and project cards.
+"""Redraws the header, pipeline, project cards and skills.
 Setup, from this folder: npm i @fontsource-variable/archivo && pip install fonttools brotli
 Run: python3 build.py"""
 import math,os
@@ -20,10 +20,18 @@ def border(e,col,w=.05): return f'<rect x="{-e}" y="{-e}" width="{2*e}" height="
 
 # ---------------------------------------------------------------- hero
 def hero():
-    W,H=1000,620; c=Cam(590,506,84,pitch=30,dur=12,steps=12); L=[]
+    W,H=1000,740; c=Cam(572,628,84,pitch=30,dur=12,steps=12); L=[]
     E=1.5;T=.14
     def slab(pattern): return c.box(0,0,0,2*E,T,2*E,WHITE,WHITE,SHADE)+c.plane(T,border(E-.12,SKY)+pattern)
     corners=[(-1,-1),(1,-1),(-1,1),(1,1)]
+    # deploy: shipping containers
+    def cont(x,z):
+        w,h=.92,.6;o=c.box(x,T,z,w,h,w,'#ffd77d',BRASS,BRASSD);k=''
+        for i in range(5):
+            u=-.34+i*.17
+            k+=c.zq(z+w/2+.004,x+u-.025,x+u+.025,T+.08,T+h-.08,BRASSD)+c.xq(x+w/2+.004,z+u-.025,z+u+.025,T+.08,T+h-.08,'#8f5705')
+        return o+k
+    dep=slab(star(.42,SKY))+cont(-.8,-.8)+cont(.8,-.8)+cont(-.8,.8)+cont(.8,.8)
     # data: cylinders
     q=.82
     def cy(x,z): return ''.join(c.cyl(x*q,T+i*.2,z*q,.36,.17,WHITE if i<2 else PALE,WHITE,SHADE,'cg') for i in range(3))
@@ -63,23 +71,27 @@ def hero():
         return o
     p=.92
     mob=slab(petals(4,1.05,.035,SKY,off=45)+petals(8,.5,.035,SKY,fill=PALE))+ph(z=-p)+ph(x=-p)+ph(z=p,front=True)+ph(x=p,front=True)
-    layers=[('Data','MySQL, MongoDB',data),('API','Laravel, NestJS, REST',api),('Web','React, Next.js, Vue.js',web),('Mobile','Flutter, React Native',mob)]
-    lift=[0,-96,-192,-292]; squeeze=[0,-78,-156,-238]
-    st='.pk{opacity:0}/*anim*/.pk{animation:pk 6s linear infinite}@keyframes pk{0%{opacity:0;transform:none}6%,88%{opacity:1}100%{opacity:0;transform:translateY(-306px)}}'
-    c2=Cam(394,500,84,pitch=30,dur=5,steps=8)
+    layers=[('Deploy','GitHub Actions, OVH',dep),('Data','MySQL, MongoDB',data),('API','Laravel, NestJS, REST',api),('Web','React, Next.js, Vue.js',web),('Mobile','Flutter, React Native',mob)]
+    lift=[0,-94,-188,-282,-380]; squeeze=[0,-80,-158,-236,-318]
+    st='.pk{opacity:0}/*anim*/.pk{animation:pk 6s linear infinite}@keyframes pk{0%{opacity:0;transform:none}6%,88%{opacity:1}100%{opacity:0;transform:translateY(-390px)}}'
+    c2=Cam(362,618,84,pitch=30,dur=5,steps=8)
     pk=''.join(f'<g class="pk" style="animation-delay:{-d}s">{c2.box(0,0,0,.2,.2,.2,"#ffd77d",BRASS,BRASSD)}</g>' for d in(0,1.5,3,4.5))
-    pk=f'<path d="M394 492V196" stroke="{BRASS}" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" opacity=".7"/>'+pk
+    pk=f'<path d="M362 610V226" stroke="{BRASS}" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" opacity=".7"/>'+pk
     body=''
     for i,(a,b,g) in enumerate(layers):
         st+=f'@keyframes l{i}{{0%,100%{{transform:translateY({lift[i]-squeeze[i]}px)}}45%,65%{{transform:translateY(0)}}}}.l{i}{{animation:l{i} 9s ease-in-out infinite}}'
-        ly=484; lab=(f'<path d="M716 {ly}H772" stroke="{BRASS}" stroke-width="2.5"/><circle cx="716" cy="{ly}" r="4.5" fill="{BRASS}"/>'
+        ly=606; lab=(f'<path d="M698 {ly}H772" stroke="{BRASS}" stroke-width="2.5"/><circle cx="698" cy="{ly}" r="4.5" fill="{BRASS}"/>'
              +text(a,786,ly+3,27,WHITE,750,110)+text(b,786,ly+27,18,PALE,480,100))
         body+=f'<g transform="translate(0 {lift[i]})"><g class="l{i}">{g}{lab}</g></g>'
+    # security: a brass ring that sweeps the whole stack, half behind it and half in front
+    e=1.62;t=.1;Z=lambda z,k:c.poly([(-e,0,z),(e,0,z),(e,t,z),(-e,t,z)],k);X=lambda x,k:c.poly([(x,0,-e),(x,0,e),(x,t,e),(x,t,-e)],k)
+    st+='@keyframes sc{0%,100%{transform:translateY(14px)}50%{transform:translateY(-460px)}}.sc{animation:sc 11s ease-in-out infinite}'
+    back=f'<g transform="translate(0 -47)"><g class="sc">{Z(-e,BRASSD)}{X(-e,BRASSD)}</g></g>'; front=f'<g transform="translate(0 -47)"><g class="sc">{X(e,BRASS)}{Z(e,"#ffd77d")}</g></g>'
     st+='/*end*/'
-    name=(''.join(text(t,42,118+i*68,72,WHITE,800,118,track=-2) for i,t in enumerate(['Haithem','Hadj','Ammar']))
-      +text('Full-stack web and',46,H-108,27,WHITE,650,104)+text('mobile developer',46,H-75,27,WHITE,650,104)+text('Akouda, Tunisia',46,H-40,22,PALE,480,100))
-    sh=f'<ellipse cx="590" cy="512" rx="205" ry="66" fill="{DEEP}" opacity=".45"/>'
-    save('hero',svg(W,H,'Haithem Hadj Ammar: a turning 3D stack of data, API, web and mobile layers',st,cylgrad('cg',WHITE,SHADE),sh+pk+body+name))
+    name=(''.join(text(t,42,118+i*68,72,WHITE,800,118,track=-2) for i,t in enumerate(['Haithem','Hadj','Ammar']))+text('Security',46,360,27,WHITE,750,110)+text('on every layer',46,386,18,PALE,480,100)+f'<path d="M190 366H362" stroke="{BRASS}" stroke-width="2.5"/><circle cx="362" cy="366" r="4.5" fill="{BRASS}"/>'
+      +text('Full-stack developer',46,H-108,27,WHITE,650,104)+text('and DevSecOps',46,H-75,27,WHITE,650,104)+text('Akouda, Tunisia',46,H-40,22,PALE,480,100))
+    sh=f'<ellipse cx="572" cy="634" rx="205" ry="66" fill="{DEEP}" opacity=".45"/>'
+    save('hero',svg(W,H,'Haithem Hadj Ammar: a turning 3D stack of deploy, data, API, web and mobile layers with a security ring scanning it',st,cylgrad('cg',WHITE,SHADE),sh+pk+back+body+front+name))
 hero()
 
 # ---------------------------------------------------------------- skill keyboard
@@ -88,6 +100,7 @@ def keys():
           [('Flutter',1),('React Native',0),('NativePHP',0),('Tailwind',0)],
           [('TypeScript',0),('JavaScript',0),('PHP',0),('Dart',0),('Python',0)],
           [('MySQL',0),('SQLite',0),('Power BI',0),('Shopify',0),('OVH Cloud',0)],
+          [('GitLab CI',0),('Ubuntu',0),('Play Console',0),('App Store Connect',0)],
           [('Git',0),('GitHub Actions',1),('Postman',0),('Figma',0),('Scrum',0)]]
     W=900;P=30;gap=12;rh=84;H=P*2+len(rows)*rh-10; b='';i=0
     b+=f'<rect x="12" y="12" width="{W-24}" height="{H-24}" rx="22" fill="{DEEP}"/>'
@@ -103,6 +116,35 @@ def keys():
     st='/*anim*/.k{animation:k 5s cubic-bezier(.3,0,.2,1) infinite}@keyframes k{0%,14%,100%{transform:none}6%{transform:translateY(9px)}}/*end*/'
     save('skills',svg(W,H,'Skill keyboard',st,'',b))
 keys()
+
+# ---------------------------------------------------------------- pipeline
+def pipeline():
+    W,H=1000,380;D=130;y0=236;st='';b=''
+    q=lambda x,y,z:(x+z*.55,y0-y-z*.42)
+    def pg(ps,f): return '<polygon points="'+' '.join(n(a)+','+n(b_) for a,b_ in (q(*p) for p in ps))+f'" fill="{f}"/>'
+    def bx(x,y,z,w,h,d,top,fr,sd): return (pg([(x+w,y,z),(x+w,y,z+d),(x+w,y+h,z+d),(x+w,y+h,z)],sd)+pg([(x,y,z),(x+w,y,z),(x+w,y+h,z),(x,y+h,z)],fr)+pg([(x,y+h,z),(x+w,y+h,z),(x+w,y+h,z+d),(x,y+h,z+d)],top))
+    S=[('Commit','Git, GitLab'),('Review','Merge requests'),('Scan','Automated checks'),('Build','GitHub Actions'),('Deploy','OVH Cloud, stores')]
+    xs=[62+i*190 for i in range(5)]
+    b+=bx(-90,-22,0,1200,22,D,DEEP,'#123f8a',DEEP)
+    b+='<g class="bl">'+''.join(pg([(x,0,6),(x+6,0,6),(x+6,0,D-6),(x,0,D-6)],'#1d4f9f') for x in range(-140,1120,40))+'</g>'
+    back=front=''
+    for i,x in enumerate(xs):
+        hot=i==2; T_,F,R=('#ffd77d',BRASS,BRASSD) if hot else (WHITE,WHITE,SHADE); h=112
+        back+=bx(x,0,D-12,26,h,14,T_,F,R)
+        front+=bx(x,0,-4,26,h,14,T_,F,R)+bx(x,h,-4,26,20,D+6,T_,F,R)
+        if hot: front+='<g class="bm">'+f'<polygon points="{" ".join(n(a)+","+n(c_) for a,c_ in (q(x+13,4,10),q(x+13,4,D-12),q(x+13,h,D-12),q(x+13,h,10)))}" fill="{BRASS}"/></g>'
+    s=56;z=(D-s)/2;cube=lambda t,f,r_:bx(-s/2,0,z,s,s,s,t,f,r_)
+    sx=xs[2]+13; cl=lambda i,x,w:f'<clipPath id="{i}"><polygon points="'+' '.join(n(a)+','+n(c_) for a,c_ in (q(x,-20,0),q(x+w,-20,0),q(x+w,-20,D+400),q(x,-20,D+400)))+f' {n(x)},-50"/></clipPath>'
+    # raw work is white; once through the scan gate it is sealed in brass
+    defs=f'<clipPath id="a"><path d="M-300 400V-60H{n(q(sx,0,D/2)[0])}V400Z"/></clipPath><clipPath id="b"><path d="M1400 400V-60H{n(q(sx,0,D/2)[0])}V400Z"/></clipPath>'
+    run=lambda g:''.join(f'<g class="cu" style="animation-delay:{-k*3}s" transform="translate({130+k*300} 0)">{g}</g>' for k in range(4))
+    lock=lambda:''.join([f'<g transform="translate(0 {y0-s/2-z*.42:.1f}) translate({z*.55:.1f} 0)"><rect x="-11" y="-5" width="22" height="17" rx="3" fill="{DEEP}"/><path d="M-6.500 -5v-5a6.500 6.500 0 0 1 13 0v5" fill="none" stroke="{DEEP}" stroke-width="4"/></g>'])
+    b+=back+f'<g clip-path="url(#a)">{run(cube(WHITE,PALE,SHADE))}</g><g clip-path="url(#b)">{run(cube("#ffd77d",BRASS,BRASSD)+lock())}</g>'+front
+    for (a,t),x in zip(S,xs): b+=text(a,x-22,y0+66,28,WHITE,750,110)+text(t,x-22,y0+94,19,PALE,480,100)
+    st='.bm{opacity:.35}/*anim*/.bl{animation:bl 2.02s linear infinite}@keyframes bl{to{transform:translateX(40px)}}.cu{animation:cu 12s linear infinite}@keyframes cu{from{transform:translateX(-110px)}to{transform:translateX(840px)}}.bm{animation:bm 3s ease-in-out infinite}@keyframes bm{0%,100%{opacity:.2}50%{opacity:.6}}/*end*/'
+    st=st.replace('-110px','-110px').replace('840px','1090px').replace('2.02s','.4s')
+    save('pipeline',svg(W,H,'A 3D pipeline: commit, review, scan, build, deploy',st,defs,f'<svg width="{W}" height="{H}">{b}</svg>'))
+pipeline()
 
 # ---------------------------------------------------------------- project cards
 CW,CH=480,270

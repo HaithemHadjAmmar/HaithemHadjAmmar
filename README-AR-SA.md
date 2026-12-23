@@ -1,10 +1,10 @@
 <div dir="rtl">
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero-still.svg"><img src="assets/profile/hero.svg" width="100%" alt="هيثم حاج عمار، مطور ويب وتطبيقات موبايل متكامل. مجسم ثلاثي الأبعاد يعرض طبقات البيانات والواجهة البرمجية والويب والموبايل."></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero-still.svg"><img src="assets/profile/hero.svg" width="100%" alt="هيثم حاج عمار، مطور متكامل وDevSecOps. مجسم ثلاثي الأبعاد يعرض طبقات النشر والبيانات والواجهة البرمجية والويب والموبايل، وتمر عليها حلقة أمان."></picture>
 
 [English](README.md) · [Français](README-FR-FRA.md) · **العربية**
 
-أنا هيثم حاج عمار، مطور ويب وتطبيقات موبايل متكامل (full-stack) في [Sloth-Lab](https://fo.sloth-lab.com) بأكودة، تونس. منذ ديسمبر 2023 أطوّر منتجات ويب وموبايل من قاعدة البيانات إلى النشر على Google Play وApp Store، بمفردي أو ضمن فريق صغير.
+أنا هيثم حاج عمار، مطور متكامل (full-stack) أعمل بمنهج DevSecOps في [Sloth-Lab](https://fo.sloth-lab.com) بأكودة، تونس. منذ ديسمبر 2023 أطوّر منتجات ويب وموبايل، وأفحصها آليا قبل الدمج، ثم أنشرها على الخوادم وعلى Google Play وApp Store.
 
 [LinkedIn](https://www.linkedin.com/in/haithem-hadj-ammar-70931125a) · [البريد الإلكتروني](mailto:haithem.beenammar43@gmail.com) · [Instagram](https://www.instagram.com/haithem_dev/)
 
@@ -42,13 +42,36 @@
 </details>
 
 <details>
-<summary><b>البيانات والنشر: MySQL وGitHub Actions وOVH Cloud</b></summary>
+<summary><b>البيانات: MySQL وSQLite وPower BI</b></summary>
 
-- MySQL لمنتجات Laravel، وSQLite على الأجهزة، وPower BI للتحليل
-- أتمتة البناء والنشر عبر GitHub Actions
-- النشر عبر Google Play Console وApp Store Connect
+- قاعدة MySQL لمنتجات Laravel
+- قاعدة SQLite على الأجهزة
+- أداة Power BI للتحليل
 
 </details>
+
+<details>
+<summary><b>النشر: GitHub Actions وGitLab CI وOVH Cloud</b></summary>
+
+- **Petzo Planet**: مستضاف على OVH Cloud مع بناء ونشر آلي عبر GitHub Actions
+- **JCI World Congress 2025** و**SmartCO**: تطبيقات منشورة عبر Google Play Console وApp Store Connect
+- كل تعديل يمر عبر طلب دمج على GitLab
+
+</details>
+
+<details>
+<summary><b>الأمن: الفحص والصلاحيات والأسرار</b></summary>
+
+- فحص آلي للكود ومراجعة لطلبات الدمج، مع الإصلاح قبل الدمج
+- واجهات REST محمية برموز المصادقة
+- **BudgetPro**: مفاتيح API محفوظة على الخادم، وطلبات الذكاء الاصطناعي محدودة العدد، وروابط التحميل موقّعة ومؤقتة
+- رموز الدخول محفوظة في تخزين آمن على الموبايل
+
+</details>
+
+## من الكود إلى الإنتاج
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/pipeline-still.svg"><img src="assets/profile/pipeline.svg" width="100%" alt="Commit, Review, Scan, Build, Deploy"></picture>
 
 ## مشاريع منجزة
 
@@ -74,13 +97,13 @@
 
 ## المهارات
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/skills-still.svg"><img src="assets/profile/skills.svg" width="100%" alt="Laravel, React, Next.js, Vue.js, NestJS, Flutter, React Native, NativePHP, Tailwind, TypeScript, JavaScript, PHP, Dart, Python, MySQL, SQLite, Power BI, Shopify, OVH Cloud, Git, GitHub Actions, Postman, Figma, Scrum"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/skills-still.svg"><img src="assets/profile/skills.svg" width="100%" alt="Laravel, React, Next.js, Vue.js, NestJS, Flutter, React Native, NativePHP, Tailwind, TypeScript, JavaScript, PHP, Dart, Python, MySQL, SQLite, Power BI, Shopify, OVH Cloud, Git, GitHub Actions, GitLab CI, Ubuntu, Play Console, App Store Connect, Postman, Figma, Scrum"></picture>
 
 ## سنة من العمل
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/skyline-still.svg"><img src="assets/profile/skyline.svg" width="100%" alt="GitHub contributions of the last year as a 3D skyline"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/skyline-still.svg"><img src="assets/profile/skyline.svg" width="100%" alt="My commits of the last year as a 3D skyline"></picture>
 
-يُعاد رسمه كل يوم من بيانات GitHub بواسطة [سكربت في هذا المستودع](scripts/skyline.mjs).
+مساهماتي على GitHub وGitLab، يحسبها [سكربت في هذا المستودع](scripts/skyline.mjs).
 
 ## الشهادات
 
